@@ -2,7 +2,7 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AArgumentOutOfRangeException_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003F136c194f96aa8e1cd2c89d11507015b454740f5e6972a94e1e767e37b376dd_003FArgumentOutOfRangeException_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AAssert_002EAreEqual_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fb0434098506ac8147774e57ef44990dbeda8ac907aee2628ebec15b5e96fdfae_003FAssert_002EAreEqual_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AThrowHelper_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003F9d9ae83ead5ebdf8ae7688d9b72fb8e52a53a74decf95d1dc92970c489a6b7c4_003FThrowHelper_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=2cb26467_002D43b3_002D49c3_002Da8a0_002D9c734f76eb3e/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="FileLoadingTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=2cb26467_002D43b3_002D49c3_002Da8a0_002D9c734f76eb3e/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="FileLoadingTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::925F1008-42EE-949C-5E0F-12C6652851F3::net11.0::NitrateTests.BufferTests&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::925F1008-42EE-949C-5E0F-12C6652851F3::net11.0::NitrateTests.BufferPositionTests.MoveLeftTest&lt;/TestId&gt;&#xD;
@@ -18,5 +18,11 @@
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;MSTest::925F1008-42EE-949C-5E0F-12C6652851F3::net11.0::NitrateTests.BufferPositionTests&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;MSTest::925F1008-42EE-949C-5E0F-12C6652851F3::net11.0::NitrateTests.BufferTests&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=88a75bfc_002D9b6c_002D4c04_002D8069_002Dcb9ab2b5cb53/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="AppendTest (&amp;quot;TestFiles/test1.txt&amp;quot;,7,&amp;quot;Hello, &amp;quot;,2,0,1)" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;MSTest::925F1008-42EE-949C-5E0F-12C6652851F3::net11.0::NitrateTests.BufferTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;MSTest::925F1008-42EE-949C-5E0F-12C6652851F3::net11.0::NitrateTests.BufferPositionTests&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

@@ -21,9 +21,8 @@ public class Buffer
     /* File operations */
     
     /// <summary>
-    /// Use this only for testing purposes. Use Document.LoadFile for actual full functionality.
+    /// Loads the specified file into memory (buffer) for viewing and editing.
     /// </summary>
-    /// <param name="path"></param>
     /// <exception cref="FileNotFoundException">Thrown if the file does not exist.</exception>
     public void LoadFile(string path)
     {
@@ -31,10 +30,16 @@ public class Buffer
         {
             throw new FileNotFoundException("Failed to load file into buffer. Specified file does not exist.");
         }
-
+        
         _buffer = File.ReadLines(path).ToList();
+
+        if (_buffer.Count < 1)
+            _buffer = [""];
     }
 
+    /// <summary>
+    /// Writes the buffer back onto disk. This action overwrites all old content.
+    /// </summary>
     public void SaveFile(string path)
     {
         using (var file = File.OpenWrite(path))
@@ -50,6 +55,14 @@ public class Buffer
     }
     
     /* Functionality */
+    
+    // Used mainly for testing
+    public void Reset()
+    {
+        _buffer = [""];
+        Position = null;
+        Position = new BufferPosition(this, 0, 0);
+    }
 
     public bool IsEmpty()
     {
@@ -84,7 +97,7 @@ public class Buffer
     /// Simple wrapper around Position.Y that increments it by 1 for visual purposes
     /// </summary>
     /// <returns>The current line number in the buffer</returns>
-    public int GetLineNumber()
+    public int GetLineNumber(int y)
     {
         return Position.Y + 1;
     }
@@ -93,12 +106,8 @@ public class Buffer
     /// Inserts data into the current line at the current buffer position
     /// </summary>
     /// <param name="contents">The data which will be inserted</param>
-    /// <param name="append">If true, will insert at the very end of the line</param>
-    public void Insert(string contents, bool append = false)
+    public void Insert(string contents)
     {
-        if (append)
-            Position.End();
-        
         _buffer[Position.Y] = _buffer[Position.Y].Insert(Position.X, contents);
         Position.Right(contents.Length);
     }
@@ -176,6 +185,7 @@ public class Buffer
         _buffer.Insert(Position.Y + 1, _buffer[Position.Y][Position.X..]);
         _buffer[Position.Y] = _buffer[Position.Y][..Position.X];
         Position.Down();
+        Position.Home();
     }
     
     /* DEBUG */
