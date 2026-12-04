@@ -119,7 +119,7 @@ public class BufferPosition
     {
         if (lineNumber < 1)
             lineNumber = 1;
-        else if (lineNumber > _buffer.LineCount);
+        else if (lineNumber > _buffer.LineCount)
             lineNumber = _buffer.LineCount;
             
         Y = lineNumber - 1;
