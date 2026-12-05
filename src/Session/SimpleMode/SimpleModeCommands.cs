@@ -112,34 +112,16 @@ public class SimpleModeCommands
         Console.WriteLine("\nEnter the file name and/or path to load");
         string path = Console.ReadLine();
         
-        DocumentEvent loadedFile = Doc.LoadFile(path);
+        bool loadedFile = Doc.LoadFile(path);
 
-        if (loadedFile == DocumentEvent.FileNotLoaded)
-        {
-            Console.WriteLine("Failed to load file. Path specified does not exist.\n");
-            return;
-        }
+        if (!loadedFile) return;
 
         Console.WriteLine($"File '{Doc.FileName}' opened for editing.\n");
     }
     
     public static void CommandDocumentSaveFile()
     {
-        DocumentEvent savedFile = Doc.SaveFile();
-
-        if (savedFile == DocumentEvent.FileNotYetSaved)
-        {
-            Console.WriteLine("\nFile not yet saved. Enter a file name below to save it.");
-            string getPath = Console.ReadLine();
-            Doc.SetFileProperties(getPath);
-            savedFile = Doc.SaveFile();
-        }
-
-        // Other errors will eventually be handled
-        if (savedFile == DocumentEvent.FileSaved)
-        {
-            Console.WriteLine($"\nFile \"{Doc.FileName}\" has been saved to disk.\n");
-        }
+        Doc.SaveFile();
     }
 
     public static void CommandQuit()
