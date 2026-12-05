@@ -114,13 +114,23 @@ public class SimpleModeCommands
         
         bool loadedFile = Doc.LoadFile(path);
 
-        if (!loadedFile) return;
+        if (!loadedFile)
+        {
+            Console.WriteLine("Failed to open file. File or path does not exist.");
+            return;
+        }
 
         Console.WriteLine($"File '{Doc.FileName}' opened for editing.\n");
     }
     
     public static void CommandDocumentSaveFile()
     {
+        bool saved = Doc.SaveFile();
+        if (saved) return;
+
+        Console.WriteLine("Enter a name for the new file: ");
+        string? fileName = Console.ReadLine();
+        Doc.SetFileProperties(fileName);
         Doc.SaveFile();
     }
 
@@ -131,8 +141,12 @@ public class SimpleModeCommands
     
     public static void CommandDocInfo()
     {
+        
         Console.WriteLine($"\"{Doc.FileName}\"");
         Console.WriteLine($"Len: {Doc.Buffer.LineCount}");
+        
+        string status = Doc.Modified ? "Modified" : "Open";
+        Console.WriteLine($"Status: {status}");
     }
 
     public static void CommandDocPrint()

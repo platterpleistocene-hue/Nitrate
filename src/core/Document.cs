@@ -27,7 +27,6 @@ public class Document
     {
         if (!Path.Exists(path))
         {
-            // MessageEvent.InvokeMessage(this, MessageType.Error, EventType.FileNotFound);
             return false;
         }
 
@@ -37,23 +36,22 @@ public class Document
         return true;
     }
 
-    private void SetFileProperties(string path)
+    public void SetFileProperties(string path)
     {
         _filePath = Path.GetFullPath(path);
         FileName = Path.GetFileName(_filePath);
         _fileLoaded = true;
     }
 
-    public void SaveFile()
+    public bool SaveFile()
     {
         if (!_fileLoaded)
         {
-            // MessageEvent.InvokeMessage(this, MessageType.Message, EventType.FileNotYetSaved);
-            return;
+            return false;
         }
         
         Buffer.SaveFile(_filePath);
 
-        // MessageEvent.InvokeMessage(this, MessageType.Message, EventType.FileSaved);
+        return true;
     }
 }

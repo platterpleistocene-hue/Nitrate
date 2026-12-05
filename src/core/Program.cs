@@ -2,7 +2,7 @@
 
 public static class State
 {
-    public const string Version = "Nitrate Text Editor v0.1 - codename Aleph";
+    public const string Version = "Nitrate Text Editor v0.0 - codename Aleph";
 }
 
 class Program
