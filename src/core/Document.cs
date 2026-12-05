@@ -8,10 +8,6 @@ using static MessageEvent;
 /// The Document object represents a file, and it's associated data (the buffer) It's basically a meta interface
 /// for the buffer object.
 /// </summary>
-
-/* TODO: Replace the method enum returns with events to make it more extensible. Currently, errors are written in
-simple mode, but is limiting if we want to add more interfaces to the frontend. (i.e TUI, GUI) */
-
 public class Document
 {
     public Buffer Buffer = new Buffer();
