@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Nitrate")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+361845fca2fec36933cb810b1627604fb2f36d33")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4de0f5ded63f1e5386be5b5592b29c0fdcbafe30")]
 [assembly: System.Reflection.AssemblyProductAttribute("Nitrate")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Nitrate")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -2,6 +2,8 @@
 
 namespace Nitrate;
 
+using static MessageEvent;
+
 /// <summary>
 /// The Document object represents a file, and it's associated data (the buffer) It's basically a meta interface
 /// for the buffer object.
@@ -9,13 +11,6 @@ namespace Nitrate;
 
 /* TODO: Replace the method enum returns with events to make it more extensible. Currently, errors are written in
 simple mode, but is limiting if we want to add more interfaces to the frontend. (i.e TUI, GUI) */
-public enum DocumentEvent
-{
-    FileLoaded,
-    FileNotLoaded,
-    FileNotYetSaved,
-    FileSaved,
-}
 
 public class Document
 {
@@ -23,6 +18,7 @@ public class Document
     public string FileName = "Untitled";
     private string _filePath = Directory.GetCurrentDirectory();
     private bool _fileLoaded = false;
+    public MessageEvent MessageEvent = new();
 
     public Document()
     {
@@ -33,35 +29,37 @@ public class Document
         LoadFile(path);
     }
 
-    public DocumentEvent LoadFile(string path)
+    public bool LoadFile(string path)
     {
         if (!Path.Exists(path))
         {
-            return DocumentEvent.FileNotLoaded;
+            MessageEvent.InvokeMessage(this, MessageType.Error, EventType.FileNotFound);
+            return false;
         }
 
         SetFileProperties(path);
         Buffer.LoadFile(_filePath);
         
-        return DocumentEvent.FileLoaded;
+        return true;
     }
 
-    public void SetFileProperties(string path)
+    private void SetFileProperties(string path)
     {
         _filePath = Path.GetFullPath(path);
         FileName = Path.GetFileName(_filePath);
         _fileLoaded = true;
     }
 
-    public DocumentEvent SaveFile()
+    public void SaveFile()
     {
         if (!_fileLoaded)
         {
-            return DocumentEvent.FileNotYetSaved;
+            MessageEvent.InvokeMessage(this, MessageType.Message, EventType.FileNotYetSaved);
+            return;
         }
         
         Buffer.SaveFile(_filePath);
 
-        return DocumentEvent.FileSaved;
+        MessageEvent.InvokeMessage(this, MessageType.Message, EventType.FileSaved);
     }
 }
