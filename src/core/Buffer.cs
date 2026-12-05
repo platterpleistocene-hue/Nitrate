@@ -6,12 +6,22 @@
 /// </summary>
 public class Buffer
 {
+    public enum BufferState
+    {
+        Normal,
+        Modified,
+        Saved,
+    }
+    
     private List<string> _buffer;
     public BufferPosition Position;
     private const int MaxDeleteAmount = byte.MaxValue;  // TODO: Do something with this I guess
 
+    // Getters and setters
+    public BufferState State { get; private set; }
     public int LineCount => _buffer.Count;
 
+    // Constructor
     public Buffer()
     {
         _buffer = [""];
@@ -110,6 +120,8 @@ public class Buffer
     {
         _buffer[Position.Y] = _buffer[Position.Y].Insert(Position.X, contents);
         Position.Right(contents.Length);
+        
+        State = BufferState.Modified;
     }
 
     /// <summary>
@@ -121,31 +133,39 @@ public class Buffer
     // TODO: Make a more better implementation that takes into account all cases of deletion.
     public void Delete(int amount = 1)
     {
+        // If true, the buffer state is set to modified assuming at least one operation has been conducted.
+        bool operated = false;
+        
         // Continue deleting characters by the amount in a non-empty buffer.
         while (amount > 0 && !IsEmpty())
         {
             // This prevents extraneous deletion from happening after a line deletion/join
-            bool deleted = false;
+            bool alreadyDeleted = false;
             
             // Take any contents to the right of the cursor and append it to the previous line
             if (Position.X <= 0 && Position.Y > 0)
             {
                 JoinLine();
-                deleted = true;
+                alreadyDeleted = true;
             }
             
             // Delete the line if there is nothing left
             if (IsCurrentLineEmpty() && Position.Y > 0)
             {
                 DeleteLine();
-                deleted = true;
+                alreadyDeleted = true;
             }
 
-            if (Position.X > 0 && !deleted)
+            if (Position.X > 0 && !alreadyDeleted)
                 DeleteCharacter();
             
             --amount;
+            if (!operated)
+                operated = true;
         }
+
+        if (operated)
+            State = BufferState.Modified;
     }
 
     public void EraseLine()
@@ -186,6 +206,8 @@ public class Buffer
         _buffer[Position.Y] = _buffer[Position.Y][..Position.X];
         Position.Down();
         Position.Home();
+
+        State = BufferState.Modified;
     }
     
     /* DEBUG */

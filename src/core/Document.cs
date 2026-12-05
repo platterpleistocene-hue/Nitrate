@@ -15,6 +15,7 @@ public class Document
     private string _filePath = Directory.GetCurrentDirectory();
     private bool _fileLoaded = false;
     public MessageEvent MessageEvent = new();
+    public bool Modified => Buffer.State == Buffer.BufferState.Modified;
 
     public Document()
     {
